@@ -34,6 +34,7 @@ cp -r hermes-skills/skills/* ~/.hermes/skills/
 | `creative/` | 15+ | Art, diagrams, animations |
 | `research/` | 10+ | Papers, literature review |
 | `autonomous-ai-agents/` | 10+ | Agent platforms, automation |
+| `social-media/` | 3+ | X/Twitter and social platform workflows |
 | `apple/` | 10+ | macOS, iOS, iMessage, Shortcuts |
 | `github/` | 10+ | PR workflow, code review, issues |
 | `mcp/` | 5+ | Model Context Protocol tools |
