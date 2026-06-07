@@ -1,6 +1,6 @@
 ---
 name: native-mcp
-description: Built-in MCP (Model Context Protocol) client that connects to external MCP servers, discovers their tools, and registers them as native Hermes Agent tools. Supports stdio and HTTP transports with automatic reconnection, security filtering, and zero-config tool injection.
+description: "MCP client: connect servers, register tools (stdio/HTTP)."
 version: 1.0.0
 author: Hermes Agent
 license: MIT
@@ -222,6 +222,24 @@ Common causes:
 - **Package not found**: For npx servers, the npm package may not exist or may need `-y` in args to auto-install.
 - **Timeout**: The server took too long to start. Increase `connect_timeout`.
 - **Port conflict**: For HTTP servers, the URL may be unreachable.
+- **Stdio framing mismatch**: Some Node MCP servers speak `Content-Length: ...\r\n\r\n<json>` over stdio, while a Python/Hermes stdio client may expect newline-delimited JSON. Symptom: a manual framed probe gets an initialize response, but `hermes mcp test <server>` hangs or times out. Fix by inserting a small wrapper that converts newline JSON from Hermes to header-framed JSON for the server and converts header-framed responses back to newline JSON.
+
+Minimal framing probe:
+```bash
+python3 - <<'PY'
+import subprocess, json, time, os, select
+cmd=['/path/to/server']
+p=subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=os.environ.copy())
+msg={"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"probe","version":"1"}}}
+b=json.dumps(msg).encode()
+p.stdin.write(b'Content-Length: '+str(len(b)).encode()+b'\r\n\r\n'+b); p.stdin.flush()
+time.sleep(1)
+r,_,_=select.select([p.stdout,p.stderr],[],[],2)
+for s in r:
+    print(os.read(s.fileno(),4096).decode(errors='replace'))
+p.kill()
+PY
+```
 
 ### "MCP server 'X' requires HTTP transport but mcp.client.streamable_http is not available"
 
