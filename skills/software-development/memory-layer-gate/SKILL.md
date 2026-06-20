@@ -20,6 +20,13 @@ Use when
 - A task produced a new workflow, correction, rule, or project fact.
 - You are about to call `memory`, `skill_manage`, or write repo governance docs.
 - You are unsure whether something should stay only in `session_search` / transcripts.
+- The user asks for post-session memory/skill review, session learning capture, or durable preference extraction.
+
+Post-session review bias
+- Be active, not passive: style corrections, frustration, missing workflow steps, and reusable fixes are first-class skill signals.
+- Prefer patching a loaded/currently relevant skill before searching for another umbrella.
+- Prefer class-level umbrella skills with rich `SKILL.md` and `references/` support files over narrow one-session skills.
+- If only protected bundled or hub-installed skills would fit, do not edit them; report `Nothing to save.`
 
 Do not use when
 - The information is obviously ephemeral and can be ignored.
@@ -127,3 +134,38 @@ Pitfalls
 - Do not put project facts into L2.
 - Do not update router docs without a stable trigger.
 - Do not create a skill before the workflow is actually verified.
+- For crypto/decode sessions, do not create a narrow one-off skill from an unsolved trace. If the transform chain ran but final verification failed because parameters are missing, keep the artifact in L4 unless an existing crypto/CTF umbrella already covers it.
+- For compact style/persona corrections, update the governing communication/routing skill only when a loaded or existing umbrella clearly owns that class; otherwise prefer L2 user profile if permission allows, not a new style-only skill.
+
+## Memory vs Tools Boundary (2026-04-24 实测教训)
+
+**"优化记忆"只动 L2（MEMORY.md / user profile），不碰 L3/L4 资产。**
+
+用户说"清理记忆"、"优化记忆"、"记忆太臃肿"时：
+- ✓ 改 MEMORY.md（系统记忆）
+- ✓ 改 user profile（用户记忆）
+- ✗ 删 skills（L3 — 工具，不是记忆）
+- ✗ 删 cloned repos（外部依赖，不是记忆）
+- ✗ 删外部工具目录
+
+skills 和 repos 是工具层（L3），记忆是 L2。两者独立维护，互不侵入。
+
+**L2 压缩格式：架构链**
+
+散装条目 → 树状依赖链，token 省 70%+：
+
+```
+元：长忆从严→直做勿问→效驱>轮询→全量不挑。
+├─红线：勿删cron/自动化，清前确认存废。
+├─重试：始后败不重（断线除外），败即弃。
+├─cron链：模型驱→禁脚本→deliver=feishu→冲突必解→sniper参数分离。
+├─Hansa链：只收不挪→cron走MCP→状态机(查→sniper→pause→claim→resume)。
+└─Quest链：禁Twitter→禁视频→"赚钱"=续做→"不搞了"=弃。
+```
+
+规则：
+- 顶层 = 元规则（行为原则）
+- ├─ = 并列分支
+- └─ = 最后分支
+- → = 因果/依赖链
+- 每条链 ≤ 30 字

@@ -78,7 +78,7 @@ Hermes adaptation
 - Good home: repo artifact, skill input, or local workflow file.
 - Do not store detailed decision policy in Hermes long-term memory.
 - Prefer referencing the file from plans, loops, and implementation prompts.
-- Combine well with `fresh-context-loop-runner` and `auto-research`.
+- Combine well with `fres-cont-loop-runn` and `auto-research`.
 
 Good uses
 - feature prioritization

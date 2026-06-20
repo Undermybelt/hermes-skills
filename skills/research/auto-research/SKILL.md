@@ -317,6 +317,8 @@ Test cases to cover:
 
 ## ict-engine factor iteration prompt design
 
+See also `references/ict-engine-options-proxy-factor-iteration.md` for a concrete options-proxy / IV-RV compression iteration pattern, including 3-month timeframe sweep gates and tree-handoff checks.
+
 When the user asks for an optimized background factor iteration prompt after a failed sweep, follow this pattern:
 
 ### Diagnosing the failed sweep first

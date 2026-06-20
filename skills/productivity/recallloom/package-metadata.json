@@ -1,0 +1,26 @@
+{
+  "package_name": "recallloom",
+  "display_name": "RecallLoom",
+  "package_version": "0.4.0",
+  "release_channel": "stable",
+  "public_release_status": "released",
+  "install_guidance": "Install the latest public RecallLoom package from the published release. Existing protocol 1.0 workspaces do not require sidecar migration.",
+  "protocol_version": "1.0",
+  "supported_protocol_versions": [
+    "1.0"
+  ],
+  "minimum_python_version": "3.10",
+  "support_advisory_url": "https://raw.githubusercontent.com/Frappucc1no/recall-loom/main/release-advisory.json",
+  "support_advisory_url_note": "Canonical public advisory location on origin/main.",
+  "support_advisory_remote_parity_rule": "Keep the canonical support_advisory_url unchanged and rerun remote support/readiness checks after publishing package updates.",
+  "supported_workspace_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "supported_bridge_targets": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GEMINI.md",
+    ".github/copilot-instructions.md"
+  ]
+}

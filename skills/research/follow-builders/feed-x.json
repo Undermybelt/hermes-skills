@@ -1,0 +1,482 @@
+{
+  "generatedAt": "2026-06-06T07:23:01.789Z",
+  "lookbackHours": 24,
+  "x": [
+    {
+      "source": "x",
+      "name": "Swyx",
+      "handle": "swyx",
+      "bio": "achieve ambition with intentionality, intensity, integrity & insanity.\n\naffiliations:\n- @dxtipshq \n- @cognition\n- @temporalio\n- @aidotengineer\n- @latentspacepod",
+      "tweets": [
+        {
+          "id": "2063082950317486133",
+          "text": "a smarter alternative to \"always use plan mode\": \n\nalways frame your task as a question, so that the model is invited to push back and rate the quality of the idea/suggest alternatives, rather than blindly execute what you SAID to do \n\n(which is often not precisely what you MEANT)\n\nliterally just appending \"?\" to the end of your prompt often does it",
+          "createdAt": "2026-06-06T02:18:00.000Z",
+          "url": "https://x.com/swyx/status/2063082950317486133",
+          "likes": 119,
+          "retweets": 6,
+          "replies": 30,
+          "isQuote": false,
+          "quotedTweetId": null
+        },
+        {
+          "id": "2063029941202239645",
+          "text": "i love being (for now) bdfl for aie because i can do cheeky shit like the AGI pills we did in london and also this https://t.co/dXoPfxlKd0 https://t.co/DS4J7hY1gF",
+          "createdAt": "2026-06-05T22:47:21.000Z",
+          "url": "https://x.com/swyx/status/2063029941202239645",
+          "likes": 24,
+          "retweets": 0,
+          "replies": 18,
+          "isQuote": true,
+          "quotedTweetId": "2063014431752355983"
+        },
+        {
+          "id": "2063013079974367557",
+          "text": "@aiDotEngineer lmao designer vincent back at it again with the frontier capability tests https://t.co/I6OoTDbs5E",
+          "createdAt": "2026-06-05T21:40:21.000Z",
+          "url": "https://x.com/swyx/status/2063013079974367557",
+          "likes": 4,
+          "retweets": 0,
+          "replies": 1,
+          "isQuote": false,
+          "quotedTweetId": null
+        }
+      ]
+    },
+    {
+      "source": "x",
+      "name": "Boris Cherny",
+      "handle": "bcherny",
+      "bio": "Claude Code @anthropicai",
+      "tweets": [
+        {
+          "id": "2063028956211867837",
+          "text": "Cowork is at its best on work that’s too big for a chat: research across dozens of accounts, recurring reports, triaging my inbox and drafting replies.\n\nIf you’ve been curious, this is a good month to find out what it can take off your plate. Can’t wait to see what you do.",
+          "createdAt": "2026-06-05T22:43:27.000Z",
+          "url": "https://x.com/bcherny/status/2063028956211867837",
+          "likes": 127,
+          "retweets": 5,
+          "replies": 19,
+          "isQuote": false,
+          "quotedTweetId": null
+        },
+        {
+          "id": "2063028954546733462",
+          "text": "We doubled Claude Cowork usage limits for the next month. This applies to your 5-hr rate limits. If you’ve been saving up a big messy project, now’s the time. https://t.co/qwjn8cVTUk",
+          "createdAt": "2026-06-05T22:43:26.000Z",
+          "url": "https://x.com/bcherny/status/2063028954546733462",
+          "likes": 2714,
+          "retweets": 109,
+          "replies": 217,
+          "isQuote": true,
+          "quotedTweetId": "2063018337567670285"
+        }
+      ]
+    },
+    {
+      "source": "x",
+      "name": "Thibault Sottiaux",
+      "handle": "thsottiaux",
+      "bio": "Codex & ChatGPT @OpenAI",
+      "tweets": [
+        {
+          "id": "2062997876297609257",
+          "text": "Incredible work from @simpsoka and team",
+          "createdAt": "2026-06-05T20:39:57.000Z",
+          "url": "https://x.com/thsottiaux/status/2062997876297609257",
+          "likes": 36,
+          "retweets": 0,
+          "replies": 14,
+          "isQuote": false,
+          "quotedTweetId": null
+        },
+        {
+          "id": "2062997768470474765",
+          "text": "Codex papercuts 📉\nCodex adoption 📈 https://t.co/KwVlGIB9ed",
+          "createdAt": "2026-06-05T20:39:31.000Z",
+          "url": "https://x.com/thsottiaux/status/2062997768470474765",
+          "likes": 976,
+          "retweets": 23,
+          "replies": 114,
+          "isQuote": true,
+          "quotedTweetId": "2062987643286438337"
+        },
+        {
+          "id": "2062966625733861752",
+          "text": "Better memory = Shorter prompts = More utility per token https://t.co/IT5h4ZSbEl",
+          "createdAt": "2026-06-05T18:35:46.000Z",
+          "url": "https://x.com/thsottiaux/status/2062966625733861752",
+          "likes": 1675,
+          "retweets": 40,
+          "replies": 137,
+          "isQuote": true,
+          "quotedTweetId": "2062567556524003631"
+        }
+      ]
+    },
+    {
+      "source": "x",
+      "name": "Peter Yang",
+      "handle": "petergyang",
+      "bio": "Practical AI tutorials and interviews for busy people | Join 140K+ readers at https://t.co/XYKTmGVH14 | Product at Roblox",
+      "tweets": [
+        {
+          "id": "2062959766314582064",
+          "text": "Just interviewed @mvanhorn and I'm so inspired.\n\nI had no idea that he has no CS degree or real engineering background.\n\nDespite that, he has shipped so many awesome projects and contributed to repos like Python and Go.\n\nHe does swear by @every's Compound Engineering for making good plans and shipping good code: https://t.co/L8JrNQfyPb\n\n📌 Will clean up the interview and share soon on my YouTube: https://t.co/1C6pbWzPYn",
+          "createdAt": "2026-06-05T18:08:30.000Z",
+          "url": "https://x.com/petergyang/status/2062959766314582064",
+          "likes": 72,
+          "retweets": 7,
+          "replies": 5,
+          "isQuote": false,
+          "quotedTweetId": null
+        },
+        {
+          "id": "2062899832965255443",
+          "text": "How to build AI skills that check their own work and improve over time:\n\n1. Give it context\n\nAsk AI: \"Create a skill for this [repeated task]. Here are examples of good output so it knows what good looks like.\"\n\n2. Make it easy to trigger\n\n“Write a clear skill description using this pattern: Use when the user wants to [do this].”\n\n3. Add evals\n\n\"Create an evals md with 10 pass/fail checks for common errors in the skill's output.\"\n\n4. Add memory\n\n\"Create a memory md to capture one-sentence learnings from past chats using this skill.\"\n\n5. Build a skill to edit skills\n\n\"Create a skill that cleans up other skills by removing duplicate or stale instructions, vague rules, and AI slop.\"\n\n📌 Watch my full walkthrough here: https://t.co/u434ytNSZd",
+          "createdAt": "2026-06-05T14:10:21.000Z",
+          "url": "https://x.com/petergyang/status/2062899832965255443",
+          "likes": 154,
+          "retweets": 19,
+          "replies": 15,
+          "isQuote": false,
+          "quotedTweetId": null
+        }
+      ]
+    },
+    {
+      "source": "x",
+      "name": "Madhu Guru",
+      "handle": "realmadhuguru",
+      "bio": "Prev: Product Leader at Google - Gemini, Veo, Nano Banana.",
+      "tweets": [
+        {
+          "id": "2063024953721827329",
+          "text": "One of the most common mistakes I see enterprise AI teams make is building for today’s model capabilities and price points.\n\nThink 6 months out. Models will be way smarter and cheaper.\n\nScaffold around today’s model weaknesses to push the frontier. Bet that the next generation of models will natively solve for the scaffold. Push the frontier again.\n\nBuild for the slope.\n\nOver time, that ability to repeatedly identify and bridge model gaps becomes a moat of its own.",
+          "createdAt": "2026-06-05T22:27:32.000Z",
+          "url": "https://x.com/realmadhuguru/status/2063024953721827329",
+          "likes": 5,
+          "retweets": 0,
+          "replies": 0,
+          "isQuote": false,
+          "quotedTweetId": null
+        }
+      ]
+    },
+    {
+      "source": "x",
+      "name": "Amjad Masad",
+      "handle": "amasad",
+      "bio": "ceo @replit. civilizationist",
+      "tweets": [
+        {
+          "id": "2063089288997491063",
+          "text": "I hear a version of this almost daily. https://t.co/OEI3CkrtcX",
+          "createdAt": "2026-06-06T02:43:11.000Z",
+          "url": "https://x.com/amasad/status/2063089288997491063",
+          "likes": 144,
+          "retweets": 4,
+          "replies": 20,
+          "isQuote": true,
+          "quotedTweetId": "2062690215215432000"
+        },
+        {
+          "id": "2063065480878063694",
+          "text": "Replit x Shopify! https://t.co/QgJZLu4eFK",
+          "createdAt": "2026-06-06T01:08:35.000Z",
+          "url": "https://x.com/amasad/status/2063065480878063694",
+          "likes": 69,
+          "retweets": 3,
+          "replies": 12,
+          "isQuote": true,
+          "quotedTweetId": "2062987921859223875"
+        },
+        {
+          "id": "2062902535153910081",
+          "text": "Crazy times https://t.co/CcW1bv3LuR",
+          "createdAt": "2026-06-05T14:21:05.000Z",
+          "url": "https://x.com/amasad/status/2062902535153910081",
+          "likes": 94,
+          "retweets": 8,
+          "replies": 9,
+          "isQuote": true,
+          "quotedTweetId": "2062842513610727438"
+        }
+      ]
+    },
+    {
+      "source": "x",
+      "name": "Guillermo Rauch",
+      "handle": "rauchg",
+      "bio": "@vercel CEO",
+      "tweets": [
+        {
+          "id": "2063009510503932181",
+          "text": "Agent filesystem state can now be read, written and mounted independently of Sandbox lifecycle.\n\nWe’ve been developing a novel virtual storage infrastructure solution for all our compute products.\n\nStorage that’s decoupled, but attachable to Builds, Functions, Sandboxes &amp; more. https://t.co/x2CJpPHf62",
+          "createdAt": "2026-06-05T21:26:10.000Z",
+          "url": "https://x.com/rauchg/status/2063009510503932181",
+          "likes": 172,
+          "retweets": 10,
+          "replies": 26,
+          "isQuote": true,
+          "quotedTweetId": "2063000902227878012"
+        },
+        {
+          "id": "2062954780465434779",
+          "text": "Shoutout to @andrewqu founder and CEO of https://t.co/pYz1Gn97jD 😁 you can just ship things https://t.co/YfqUgl5zCm",
+          "createdAt": "2026-06-05T17:48:42.000Z",
+          "url": "https://x.com/rauchg/status/2062954780465434779",
+          "likes": 55,
+          "retweets": 2,
+          "replies": 4,
+          "isQuote": true,
+          "quotedTweetId": "2062952590502236224"
+        },
+        {
+          "id": "2062951924677128455",
+          "text": "Use the Skills API to make all your agents and platforms smarter.\n\nThink of it as the npm registry for agent capabilities and extensibility. Free and open. https://t.co/kcVnJSupTf",
+          "createdAt": "2026-06-05T17:37:21.000Z",
+          "url": "https://x.com/rauchg/status/2062951924677128455",
+          "likes": 322,
+          "retweets": 10,
+          "replies": 26,
+          "isQuote": true,
+          "quotedTweetId": "2062950386819117430"
+        }
+      ]
+    },
+    {
+      "source": "x",
+      "name": "Aaron Levie",
+      "handle": "levie",
+      "bio": "ceo @box - your business lives in content. unleash it with AI",
+      "tweets": [
+        {
+          "id": "2063055332545540096",
+          "text": "Coding is basically the pinnacle of what you could reasonably automate with AI, and yet we still need human engineers to oversee agents for them to be effective.\n\nThe AI models are trained on an incredible amount of sophisticated code. The users are highly technical and can use the latest tools quickly. The work is “verifiable” because you can test an app. The outcomes are often removed from the quality of the code (you can have sloppy code but the app can still work). And the context for the agent is often already digitized and sitting in the codebase. \n\nThat’s an incredible amount of benefits that AI coding agents get to work with. Some of those apply to knowledge work, but most don’t in areas where the work needs to be fully reviewed to be useful, or where data isn’t as abundantly digitized. This makes the job for agents in knowledge work more complicated.\n\nSo if with all of that, engineers still remain in very high demand, the risks are going to be less than what’s perceived for other areas of knowledge work. Agents will let people do far more than they did before, but the people don’t go away.",
+          "createdAt": "2026-06-06T00:28:15.000Z",
+          "url": "https://x.com/levie/status/2063055332545540096",
+          "likes": 283,
+          "retweets": 31,
+          "replies": 41,
+          "isQuote": true,
+          "quotedTweetId": "2062896783424905424"
+        }
+      ]
+    },
+    {
+      "source": "x",
+      "name": "Ryo Lu",
+      "handle": "ryolu_",
+      "bio": "Design @Cursor_ai. Early @NotionHQ, @Stripe, built startups. I make a world where anyone can make software. Aspiring k-pop idol.",
+      "tweets": [
+        {
+          "id": "2063038983408615435",
+          "text": "designing in code is now as easy as:\nclick, chat, hold shift to multi-select.\n\nworks best with Composer 2.5 https://t.co/jKDWktp69K",
+          "createdAt": "2026-06-05T23:23:17.000Z",
+          "url": "https://x.com/ryolu_/status/2063038983408615435",
+          "likes": 288,
+          "retweets": 7,
+          "replies": 25,
+          "isQuote": true,
+          "quotedTweetId": "2062950344687272144"
+        }
+      ]
+    },
+    {
+      "source": "x",
+      "name": "Garry Tan",
+      "handle": "garrytan",
+      "bio": "President & CEO @ycombinator —Founder @garryslist—Creator of GStack & GBrain—designer/engineer who helps founders—SF Dem accelerating the boom loop",
+      "tweets": [
+        {
+          "id": "2063157328753594505",
+          "text": "GBrain gives OpenClaw and Hermes Agent wings https://t.co/gUt6ll33Vn",
+          "createdAt": "2026-06-06T07:13:33.000Z",
+          "url": "https://x.com/garrytan/status/2063157328753594505",
+          "likes": 10,
+          "retweets": 0,
+          "replies": 8,
+          "isQuote": true,
+          "quotedTweetId": "2063129846713057632"
+        },
+        {
+          "id": "2063146456106795457",
+          "text": "You can now finally try one of those big projects I was teasing that I started working on a few months ago. \n\nWe want this to over time get better at helping you learn the best techniques to build better software, faster. https://t.co/hQpYCpl9JB",
+          "createdAt": "2026-06-06T06:30:21.000Z",
+          "url": "https://x.com/garrytan/status/2063146456106795457",
+          "likes": 36,
+          "retweets": 2,
+          "replies": 10,
+          "isQuote": true,
+          "quotedTweetId": "2062982928574136449"
+        },
+        {
+          "id": "2063146111960019028",
+          "text": "This is the definition of must-have for the future drone war. https://t.co/m33IZgh1Dx",
+          "createdAt": "2026-06-06T06:28:59.000Z",
+          "url": "https://x.com/garrytan/status/2063146111960019028",
+          "likes": 22,
+          "retweets": 0,
+          "replies": 3,
+          "isQuote": true,
+          "quotedTweetId": "2062957629098336626"
+        }
+      ]
+    },
+    {
+      "source": "x",
+      "name": "Matt Turck",
+      "handle": "mattturck",
+      "bio": "VC at @FirstMarkCap.  Host: MAD Podcast; Organizer: Data Driven NYC, Author: MAD Landscape.",
+      "tweets": [
+        {
+          "id": "2063035894790345200",
+          "text": "Ok bad stories about VCs are spreading on X right now, but VCs have horror stories about founders too \n\nLike, that one time when a founder decided to take another term sheet with a higher valuation despite our obvious ability to add value, thought leadership and vendor discounts",
+          "createdAt": "2026-06-05T23:11:01.000Z",
+          "url": "https://x.com/mattturck/status/2063035894790345200",
+          "likes": 907,
+          "retweets": 19,
+          "replies": 28,
+          "isQuote": false,
+          "quotedTweetId": null
+        }
+      ]
+    },
+    {
+      "source": "x",
+      "name": "Nikunj Kothari",
+      "handle": "nikunj",
+      "bio": "partner @fpvventures - investing in seed/A. previous: early hire @meter, @opendoor, @atlassian & others. love @shimoleejhaveri + 👦👧",
+      "tweets": [
+        {
+          "id": "2063143108070744492",
+          "text": "Full video out tomorrow am 🕺",
+          "createdAt": "2026-06-06T06:17:02.000Z",
+          "url": "https://x.com/nikunj/status/2063143108070744492",
+          "likes": 0,
+          "retweets": 0,
+          "replies": 0,
+          "isQuote": false,
+          "quotedTweetId": null
+        },
+        {
+          "id": "2062910976018854252",
+          "text": "QED. The quote tweets in this thread just show we HAVE to do better. Evergreen reminder that without founders, there are no VCs! https://t.co/vDQnupyZrs https://t.co/6KOdD47pHG",
+          "createdAt": "2026-06-05T14:54:38.000Z",
+          "url": "https://x.com/nikunj/status/2062910976018854252",
+          "likes": 19,
+          "retweets": 2,
+          "replies": 1,
+          "isQuote": true,
+          "quotedTweetId": "2061794787825479818"
+        }
+      ]
+    },
+    {
+      "source": "x",
+      "name": "Dan Shipper",
+      "handle": "danshipper",
+      "bio": "ceo @every | the only subscription you need to stay at the edge of AI",
+      "tweets": [
+        {
+          "id": "2063100104274280597",
+          "text": "go Knicks!!",
+          "createdAt": "2026-06-06T03:26:10.000Z",
+          "url": "https://x.com/danshipper/status/2063100104274280597",
+          "likes": 11,
+          "retweets": 0,
+          "replies": 2,
+          "isQuote": false,
+          "quotedTweetId": null
+        },
+        {
+          "id": "2063015392092524924",
+          "text": "watch on youtube: https://t.co/FN7zIOIhG3",
+          "createdAt": "2026-06-05T21:49:33.000Z",
+          "url": "https://x.com/danshipper/status/2063015392092524924",
+          "likes": 6,
+          "retweets": 2,
+          "replies": 0,
+          "isQuote": false,
+          "quotedTweetId": null
+        },
+        {
+          "id": "2062930113390354641",
+          "text": "we'll have the full workflow and prompts available to @every subscribers soon:\n\nhttps://t.co/9wRhOCUCAk",
+          "createdAt": "2026-06-05T16:10:41.000Z",
+          "url": "https://x.com/danshipper/status/2062930113390354641",
+          "likes": 6,
+          "retweets": 0,
+          "replies": 0,
+          "isQuote": false,
+          "quotedTweetId": null
+        }
+      ]
+    },
+    {
+      "source": "x",
+      "name": "Aditya Agarwal",
+      "handle": "adityaag",
+      "bio": "General Partner @SouthPkCommons, Co-Founder @Bevel_Health | Ex: Early Eng @facebook, CTO @Dropbox, Board @Flipkart | Optimist, Builder, Dad",
+      "tweets": [
+        {
+          "id": "2062917028558639292",
+          "text": "https://t.co/DVmreFIkrW",
+          "createdAt": "2026-06-05T15:18:41.000Z",
+          "url": "https://x.com/adityaag/status/2062917028558639292",
+          "likes": 4,
+          "retweets": 0,
+          "replies": 0,
+          "isQuote": false,
+          "quotedTweetId": null
+        },
+        {
+          "id": "2062917027103130013",
+          "text": "Sometimes speed is just impatience disguised as ambition. https://t.co/NQ32ApE7sD",
+          "createdAt": "2026-06-05T15:18:41.000Z",
+          "url": "https://x.com/adityaag/status/2062917027103130013",
+          "likes": 77,
+          "retweets": 7,
+          "replies": 8,
+          "isQuote": false,
+          "quotedTweetId": null
+        }
+      ]
+    },
+    {
+      "source": "x",
+      "name": "Claude",
+      "handle": "claudeai",
+      "bio": "Claude is an AI assistant built by @anthropicai to be safe, accurate, and secure. Talk to Claude on https://t.co/ZhTwG8d1e5 or download the app.",
+      "tweets": [
+        {
+          "id": "2063018339710992794",
+          "text": "Live now on all paid plans through July 5. \n\nDownload the Claude desktop app to give Cowork a try: https://t.co/EYHUToV3eS",
+          "createdAt": "2026-06-05T22:01:15.000Z",
+          "url": "https://x.com/claudeai/status/2063018339710992794",
+          "likes": 279,
+          "retweets": 10,
+          "replies": 21,
+          "isQuote": false,
+          "quotedTweetId": null
+        },
+        {
+          "id": "2063018337567670285",
+          "text": "We've doubled usage limits in Claude Cowork for the next month.\n\nDelegate bigger, more complex tasks to Claude. https://t.co/ivHZuaMbZV",
+          "createdAt": "2026-06-05T22:01:15.000Z",
+          "url": "https://x.com/claudeai/status/2063018337567670285",
+          "likes": 8810,
+          "retweets": 564,
+          "replies": 491,
+          "isQuote": false,
+          "quotedTweetId": null
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "xBuilders": 15,
+    "totalTweets": 32
+  }
+}

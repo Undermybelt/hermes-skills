@@ -1,6 +1,6 @@
 ---
 name: xurl
-description: Interact with X/Twitter via xurl, the official X API CLI. Use for posting, replying, quoting, searching, timelines, mentions, likes, reposts, bookmarks, follows, DMs, media upload, and raw v2 endpoint access.
+description: "X/Twitter via xurl CLI: post, search, DM, media, v2 API."
 version: 1.1.1
 author: xdevplatform + openclaw + Hermes Agent
 license: MIT
@@ -152,6 +152,7 @@ After this, the agent can use any command below without further setup. OAuth 2.0
 Notes:
 - `POST_ID` accepts full URLs too (e.g. `https://x.com/user/status/1234567890`) — xurl extracts the ID.
 - Usernames work with or without a leading `@`.
+- Public read-only research without API auth: use `references/public-x-research-without-auth.md`.
 
 ---
 
@@ -372,8 +373,8 @@ xurl --app staging /2/users/me             # one-off against staging
 
 1. Verify prerequisites: `xurl --help` and `xurl auth status`.
 2. **Check default app has credentials.** Parse the `auth status` output. The default app is marked with `▸`. If the default app shows `oauth2: (none)` but another app has a valid oauth2 user, tell the user to run `xurl auth default <that-app>` to fix it. This is the most common setup mistake — the user added an app with a custom name but never set it as default, so xurl keeps trying the empty `default` profile.
-3. If auth is missing entirely, stop and direct the user to the "One-Time User Setup" section — do NOT attempt to register apps or pass secrets yourself.
-4. Start with a cheap read (`xurl whoami`, `xurl user @handle`, `xurl search ... -n 3`) to confirm reachability.
+3. If auth is missing entirely, stop for authenticated X actions and direct the user to the "One-Time User Setup" section — do NOT attempt to register apps or pass secrets yourself. For read-only discovery tasks where exact X API access is not required, do not stop: use a public search index for `site:x.com ...` queries, extract candidate posts/accounts, then verify claims against the projects' official pages before reporting.
+4. Start authenticated sessions with a cheap read (`xurl whoami`, `xurl user @handle`, `xurl search ... -n 3`) to confirm reachability.
 5. Confirm the target post/user and the user's intent before any write action (post, reply, like, repost, DM, follow, block, delete).
 6. Use JSON output directly — every response is already structured.
 7. Never paste `~/.xurl` contents back into the conversation.

@@ -6,12 +6,19 @@ author: Hermes Agent + Teknium
 license: MIT
 metadata:
   hermes:
-    tags: [hermes, setup, configuration, multi-agent, spawning, cli, gateway, development]
-    homepage: https://github.com/NousResearch/hermes-agent
-    related_skills: [claude-code, codex, opencode]
+    tags: [hermes, setup, configuration, multi-agent, spawning, gateway, tools, skills, voice, cli, development, routing, s6, container-supervision]
+
+    related_skills: [claude-code, opencode]
 ---
 
 # Hermes Agent
+
+## Consolidated Hermes internals
+This umbrella also owns former narrow Hermes maintenance skills:
+- `hermes-routing`: configuring skill-router/project-router/skill-index mappings, especially Chinese trigger aliases and route misses.
+- `hermes-s6-container-supervision`: modifying or debugging the Docker image s6-overlay supervision tree, gateway/profile services, and Architecture B main-program patterns.
+
+Full original packages are preserved under `references/absorbed-skills/` for detailed recipes and support files.
 
 Hermes Agent is an open-source AI agent framework by Nous Research that runs in your terminal, messaging platforms, and IDEs. It belongs to the same category as Claude Code (Anthropic), Codex (OpenAI), and OpenClaw — autonomous coding and task-execution agents that use tool calling to interact with your system. Hermes works with any LLM provider (OpenRouter, Anthropic, OpenAI, DeepSeek, local models, and 15+ others) and runs on Linux, macOS, and WSL.
 
@@ -207,6 +214,10 @@ hermes auth list [PROVIDER] List pooled credentials
 hermes auth remove P INDEX  Remove by provider + index
 hermes auth reset PROVIDER  Clear exhaustion status
 ```
+
+Bulk custom-provider key insertion: see `references/custom-provider-credential-pool-bulk-keys.md` for the safe `auth.json` credential_pool merge pattern, including backup, manual source entries, and no-secret verification.
+
+Bulk CPA Manager OpenAI-compatible provider key insertion and paced key-pool maintenance: see `references/cpa-openai-compatible-provider-bulk-keys.md` for the `/v0/management/openai-compatibility` API pattern, management-key auth, scheduler cooldown policy, backup, merge, and no-secret verification.
 
 ### Other
 
@@ -490,6 +501,32 @@ terminal(command="tmux new-session -d -s resumed 'hermes --resume 20260225_14305
 
 ## Troubleshooting
 
+### Background process running but no output
+
+Full fix reference: `references/background-process-maintenance.md`
+
+Quick checks: inspect wrapper and child PIDs with `ps`/`pgrep -P`, use `lsof` for active sockets, and on macOS use `sample <child-pid> 3 1` to distinguish sleep, network wait, and CPU loop. For long-running helpers, restart with `python3 -u` and explicit log-file writes under `~/.hermes/logs/` before every long sleep or request.
+
+### GPT model misroutes `read` instead of `read_file` (loop / hang)
+
+Full fix reference: `references/gpt-read-tool-misroute-failure.md`
+
+Quick fix: add alias mapping at gateway layer:
+
+```python
+if tool_name == "read" and "path" in args:
+    tool_name = "read_file"
+```
+
+### Installing external skill repos (Aegis, Superpowers-style)
+
+Full reference: `references/aegis-multi-host-install.md`
+
+Pattern: clone repo → symlink into the target agent's skills dir only when
+explicitly requested → restart that agent. Keep Hermes routing/index as the
+control plane, and prefer direct runtime `SKILL.md` reads over mirrored host
+skill directories.
+
 ### Voice not working
 1. Check `stt.enabled: true` in config.yaml
 2. Verify provider: `pip install faster-whisper` or set API key
@@ -499,6 +536,142 @@ terminal(command="tmux new-session -d -s resumed 'hermes --resume 20260225_14305
 1. `hermes tools` — check if toolset is enabled for your platform
 2. Some tools need env vars (check `.env`)
 3. `/reset` after enabling tools
+
+### Third-party MCP server setup in Windsurf / VS Code-family IDEs
+When a user asks to install or wire an external MCP server into Windsurf, GitHub Copilot in Windsurf, or another VS Code-family IDE, do not assume the same config schema everywhere.
+
+Observed working pattern on macOS:
+- Windsurf reads `~/.codeium/windsurf/mcp_config.json`
+- Windsurf expects top-level key `mcpServers`
+- HTTP servers use `serverUrl`, not VS Code's `servers -> type: http -> url`
+- Existing servers in that file should be preserved and merged, not overwritten blindly
+
+Example Windsurf entry:
+```json
+{
+  "mcpServers": {
+    "mcp-chat": {
+      "serverUrl": "http://127.0.0.1:8080/mcp"
+    }
+  }
+}
+```
+
+Contrast:
+- VS Code / GitHub Copilot examples may use `~/.vscode/mcp.json` with:
+```json
+{
+  "servers": {
+    "mcp-chat": {
+      "type": "http",
+      "url": "http://127.0.0.1:8080/mcp"
+    }
+  }
+}
+```
+- Do not paste this VS Code schema directly into Windsurf.
+
+### Python interpreter mismatch when launching external MCP/chat servers
+If a cloned Python MCP/chat server appears to hang or not bind its port even though the process stays alive:
+- verify which `python3` is actually being used
+- on macOS, `/usr/bin/python3` may differ from Homebrew Python and lack the installed packages
+- a shell may resolve `python3` differently from the package-install environment
+
+Observed failure pattern:
+- background process remains running
+- no port is listening initially
+- no obvious logs surface
+- switching from system Python to Homebrew Python fixes startup
+
+Practical check:
+```bash
+which python3
+python3 -c 'import mcp, websockets; print("ok")'
+```
+If needed, launch explicitly with the interpreter that has the deps, e.g. `/opt/homebrew/bin/python3 server.py`.
+
+### Streamable HTTP MCP probe gotcha
+Some streamable HTTP MCP servers require:
+- `Content-Type: application/json`
+- `Accept: application/json, text/event-stream`
+
+If you POST `initialize` without the combined `Accept` header, the server may reply:
+- `Not Acceptable: Client must accept both application/json and text/event-stream`
+
+Minimal probe:
+```bash
+curl -sS -X POST http://127.0.0.1:8080/mcp \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"probe","version":"1.0"}}}'
+```
+Use this to distinguish config/schema problems from transport/header problems.
+
+### macOS launchd for third-party local MCP/chat servers
+When making a third-party local MCP/chat server persistent on macOS, prefer a per-user `LaunchAgent` over ad-hoc background shells.
+
+Observed working pattern:
+- plist at `~/Library/LaunchAgents/<label>.plist`
+- `RunAtLoad` + `KeepAlive`
+- explicit interpreter path (for example `/opt/homebrew/bin/python3`)
+- explicit `WorkingDirectory`
+- explicit log files in `~/Library/Logs/`
+- if the server supports env-configured ports, set them in `EnvironmentVariables`
+
+Skeleton:
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.example.mcp-chat</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/opt/homebrew/bin/python3</string>
+    <string>/path/to/server.py</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/path/to/repo</string>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>/Users/NAME/Library/Logs/mcp-chat.stdout.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/NAME/Library/Logs/mcp-chat.stderr.log</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>MCP_CHAT_PORT</key>
+    <string>8090</string>
+    <key>MCP_CHAT_WS_PORT</key>
+    <string>8091</string>
+  </dict>
+</dict>
+</plist>
+```
+
+Load/reload:
+```bash
+launchctl bootout gui/$(id -u) "$HOME/Library/LaunchAgents/com.example.mcp-chat.plist" >/dev/null 2>&1 || true
+launchctl bootstrap gui/$(id -u) "$HOME/Library/LaunchAgents/com.example.mcp-chat.plist"
+launchctl kickstart -k gui/$(id -u)/com.example.mcp-chat
+```
+
+Verify:
+```bash
+launchctl print gui/$(id -u)/com.example.mcp-chat | sed -n '1,120p'
+lsof -nP -iTCP:8090 -sTCP:LISTEN
+curl -sS http://127.0.0.1:8090/v1/models
+```
+
+Important pitfall:
+- do not try to change the listen port only with launchd `Sockets` unless the app is socket-activation aware or actually consumes launchd-passed file descriptors
+- many Python servers still bind the port from their own code/config, so `Sockets` alone can leave launchd showing `service name = 8090` while the app still serves `8080`
+- prefer patching the app to read env vars like `MCP_CHAT_PORT` / `MCP_CHAT_WS_PORT`, then set those vars in the plist
 
 ### Model/provider issues
 1. `hermes doctor` — check config and dependencies
@@ -514,6 +687,120 @@ terminal(command="tmux new-session -d -s resumed 'hermes --resume 20260225_14305
 1. `hermes skills list` — verify installed
 2. `hermes skills config` — check platform enablement
 3. Load explicitly: `/skill name` or `hermes -s name`
+
+### Installing local GitHub skills when `hermes skills inspect/install <url>` does not support the repo
+Some GitHub skill repos are not indexed by Hermes skill sources, so `hermes skills inspect https://github.com/org/repo` can return `Could not find ... in any source` even when the repo is valid.
+
+Working fallback:
+```bash
+git clone https://github.com/org/repo /tmp/repo-review
+# review README/SKILL/install/runtime first
+mkdir -p ~/.hermes/skills/<category>
+cp -R /tmp/repo-review ~/.hermes/skills/<category>/<skill-name>
+hermes skills list | grep -i '<skill-name>'
+```
+
+If the repo ships a binary installer but release download fails, prefer a documented local build path (`cargo build --release`, etc.) over inventing a second install script. Keep copied runtime skill and installed binary separate: `~/.hermes/skills/...` for the skill, `~/.local/bin/...` for the executable.
+
+### Cross-agent output style normalization
+
+When the user corrects global response format/style, align all active agent prompt surfaces instead of fixing only the current Hermes repo file. See `references/cross-agent-output-style-normalization.md` for the local Codex / Claude / OpenClaw prompt files and the verification search terms. In particular, do not keep forced bracketed audit fields in global prompt files unless the user explicitly asks for that structured protocol.
+
+### Skill context budget exceeded / target skill not visible
+Symptom:
+- Hermes or a downstream agent reports something like `Exceeded skills context budget of 2%`
+- the visible skill list is truncated
+- the skill you need is installed locally but did not make it into the model-visible window
+
+What it means:
+- this is usually a routing/exposure problem, not a missing-install problem
+- the agent cannot auto-discover every installed skill when the skill catalog is too large for the prompt budget
+
+Fastest fixes:
+1. Preload the exact skill explicitly:
+   - `hermes --skills <exact-route>`
+   - `hermes --skills autonomous-ai-agents/hermes-agent,<exact-route>`
+2. In-session, force-load the skill with `/skill <route>` instead of relying on broad auto-discovery.
+3. Reduce default routing exposure so fewer unrelated skills are described up front.
+4. For repeated workflows, create a lighter profile with only the needed routing/skills enabled.
+
+Where to tune:
+- `~/.hermes/routing/skill-router.md`
+- project-local `.hermes/routing/project-router.md`
+- `~/.hermes/routing/skill-index.json`
+- oversized skill descriptions/frontmatter that waste prompt budget
+
+Practical guidance:
+- if a task repeatedly needs one specific skill, prefer explicit preload over hoping the global skill index will fit
+- if a downstream agent can read the Hermes routing files directly, prefer routing-first resolution over dumping a giant available-skills catalog into prompt context
+- if an external host agent can read the Hermes routing files directly, prefer routing-first resolution over dumping a giant available-skills catalog into prompt context
+- keep Hermes routing/index as the control plane; do not mirror Hermes skills into another host agent's skill directory unless the user explicitly asks for that shared-library behavior
+- after changing routing, index triggers, or skill mappings, restart or open a fresh session because external agents may cache the previous skill list
+
+Common durable fix:
+- add hard first-load rules for Hermes/routing topics in `skill-router.md`
+- add project-specific overrides in `project-router.md`
+- add matching trigger phrases for `aa/hermes-agent` and the target runtime skill in `skill-index.json`
+- when the downstream agent still cannot read routing files, pass the exact resolved aliases and a compact routing instruction block inline
+
+### Bulk skill renaming / shortening
+When a user asks to shorten or rename many local Hermes skills at once, treat it as a compatibility-breaking library migration, not a cosmetic edit.
+
+Observed constraints:
+- Changing only frontmatter `name:` is insufficient; runtime lookup commonly depends on directory basename too.
+- Router and governance docs can pin explicit runtime names and must be updated in the same task.
+- Existing cross-agent consumers, shell snippets, and user muscle memory will break after aggressive shortening.
+- A partially interrupted bulk pass can leave the skill tree in a mixed state where some directory names are shortened but some `name:` fields still hold older names.
+- Tool surfaces that show numbered lines can contaminate copied skill files if that text is written back directly.
+
+Safe pattern:
+1. Inventory the current runtime tree under `~/.hermes/skills`.
+2. Derive a deterministic rename map with collision handling before mutating files.
+3. Rename directory basenames and then rewrite each `SKILL.md` frontmatter `name:` to match the final basename.
+4. In the same task, patch routing/governance/index docs under `~/.hermes/routing` that mention the old runtime names.
+5. Re-verify:
+   - every `SKILL.md` has a `name:` line
+   - every `name:` equals its containing directory basename
+   - no duplicate skill names remain
+   - high-value router docs no longer reference superseded names
+6. If a file was rewritten from numbered tool output, strip injected `N|` prefixes before final verification.
+
+Verification probe:
+```bash
+python3 - <<'PY'
+import os, re, json, pathlib
+root=os.path.expanduser('~/.hermes/skills')
+seen={}; mism=[]; dups=[]; missing=[]
+for dp, dn, fn in os.walk(root):
+    if 'SKILL.md' not in fn:
+        continue
+    p=os.path.join(dp,'SKILL.md')
+    txt=pathlib.Path(p).read_text()
+    m=re.search(r'(?m)^name:\s*(.+?)\s*$', txt)
+    if not m:
+        missing.append(p)
+        continue
+    name=m.group(1).strip()
+    base=os.path.basename(dp)
+    if name != base:
+        mism.append((p, name, base))
+    if name in seen:
+        dups.append((name, seen[name], p))
+    seen[name]=p
+print(json.dumps({
+    'skills': len(seen),
+    'missing_name': len(missing),
+    'mismatches': len(mism),
+    'duplicates': len(dups),
+}, ensure_ascii=False))
+PY
+```
+
+Pitfalls:
+- Do not trust stale counts from prior sessions; rescan the live tree first.
+- Do not stop after renaming directories; fix frontmatter and router docs in the same pass.
+- Do not copy text from line-numbered readouts back into `SKILL.md` verbatim.
+- If loaded skills disappear after the migration, first try the new shorter names rather than assuming the library is broken.
 
 ### `hermes update` fails on dependency install
 Common symptoms:
