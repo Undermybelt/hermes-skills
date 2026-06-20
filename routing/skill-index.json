@@ -12336,6 +12336,15 @@
   },
   {
     "category": "social-media",
+    "description": "Use the Hermes Tweet plugin for X/Twitter search, tweet replies, user lookups, followers, monitors, posts, replies, DMs, and other gated X actions through Xquik.",
+    "name": "hermes-tweet",
+    "original_path_key": "social-media/hermes-tweet",
+    "path": "skills/social-media/hermes-tweet/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "social-media",
     "description": "Interact with X/Twitter via the x-cli terminal client using official X API credentials. Use for posting, reading timelines, searching tweets, liking, retweeting, bookmarks, mentions, and user lookups.",
     "name": "local/xitter",
     "original_path_key": "social-media/xitter",

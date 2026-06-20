@@ -29,7 +29,7 @@ For an exhaustive machine-readable list, use `routing/skill-index.json`; for hum
 | `mlops` | 5 |
 | `data-science` | 4 |
 | `mcp` | 3 |
-| `social-media` | 2 |
+| `social-media` | 3 |
 | `diagramming` | 1 |
 | `finance` | 1 |
 | `gaming` | 1 |

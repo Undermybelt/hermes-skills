@@ -3,7 +3,7 @@
 Generated from the local Hermes runtime by `scripts/sync_publishable_from_runtime.py`.
 Paths are repository-relative and safe to publish.
 
-Total active published skills: 1422
+Total active published skills: 1423
 
 | Route | Path | Description |
 |---|---|---|
@@ -1362,6 +1362,7 @@ Total active published skills: 1422
 | `local/research-paper-write` | `skills/research/research-paper-write/SKILL.md` | Write ML papers for NeurIPS/ICML/ICLR: design→submit. |
 | `local/skillopt` | `skills/research/skillopt/SKILL.md` | Use when the user asks about Microsoft SkillOpt, optimizing or training agent skill documents with reflective loops, evaluating skill changes with validation... |
 | `local/openhue` | `skills/smart-home/openhue/SKILL.md` | Control Philips Hue lights, scenes, rooms via OpenHue CLI. |
+| `hermes-tweet` | `skills/social-media/hermes-tweet/SKILL.md` | Use the Hermes Tweet plugin for X/Twitter search, tweet replies, user lookups, followers, monitors, posts, replies, DMs, and other gated... |
 | `local/xitter` | `skills/social-media/xitter/SKILL.md` | Interact with X/Twitter via the x-cli terminal client using official X API credentials. Use for posting, reading timelines, searching tweets, liking, retweet... |
 | `local/xurl` | `skills/social-media/xurl/SKILL.md` | X/Twitter via xurl CLI: post, search, DM, media, v2 API. |
 | `local/agent-brain-thin-harness` | `skills/software-development/agent-brain-thin-harness/SKILL.md` | Use when improving Hermes or a repo's agent docs around memory boundaries, external knowledge routing, thin-harness-fat-skills structure, or short AGENTS/CLA... |

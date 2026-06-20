@@ -2,7 +2,7 @@
 
 A curated collection of skills for [Hermes Agent](https://github.com/nousresearch/hermes-agent), covering software development, security review, research, productivity, creative tooling, MCP usage, and agent operations.
 
-This repository currently contains **1422** published `SKILL.md` files plus generated routing artifacts. It is a curated export of live local Hermes runtime skills, not a blind copy of a local `~/.hermes/skills` tree: archives, virtualenvs, vendored `.git` trees, obvious credential artifacts, binary dependency outputs, wallet/reward/funds-adjacent automation, and secret-like examples are excluded or sanitized during publication.
+This repository currently contains **1423** published `SKILL.md` files plus generated routing artifacts. It is a curated export of live local Hermes runtime skills, not a blind copy of a local `~/.hermes/skills` tree: archives, virtualenvs, vendored `.git` trees, obvious credential artifacts, binary dependency outputs, wallet/reward/funds-adjacent automation, and secret-like examples are excluded or sanitized during publication.
 
 ## Install Safely
 
